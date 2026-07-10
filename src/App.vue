@@ -90,14 +90,10 @@ onMounted(() => {
         v-if="show"
         class="absolute top-0 left-16 py-16 h-full flex flex-col gap-6"
       >
-        <div>
-          <img src="/images/logo.png" class="h-16 min-h-16" />
-        </div>
-
-        <div class="flex-1 overflow-hidden w-[30rem] flex flex-col justify-center gap-6">
+        <div class="flex-1 overflow-hidden w-[25rem] flex flex-col justify-center gap-5">
           <div class="flex items-center gap-4">
             <IconMap class="size-6 min-w-6 text-main" />
-            <p class="font-black text-2xl">SELECIONE O SPAWN</p>
+            <p class="font-black text-2xl uppercase">Selecione o Spawn</p>
           </div>
 
           <div class="border-t-2 border-white/20" />
@@ -109,88 +105,62 @@ onMounted(() => {
             <div
               v-for="(location, index) in locations"
               :key="`location-${index}`"
-              class="w-full aspect-[2/0.75] ring-1 ring-white/20 rounded-xl p-1"
+              class="relative overflow-hidden w-full aspect-[2/0.75] ring-1 ring-white/20 rounded-lg flex items-end p-6"
             >
-              <div
-                class="relative overflow-hidden size-full rounded-lg bg-white/5 ring-1 ring-white/5 flex items-end p-5"
-              >
-                <img
-                  :src="`/images/spawn/${location.Image}`"
-                  class="absolute top-0 left-0 size-full object-cover object-center [mask-image:linear-gradient(to_bottom,rgba(0,0,0,1)0%,rgba(0,0,0,0)80%)]"
-                />
+              <img
+                :src="`/images/spawn/${location.Image}`"
+                class="absolute top-0 left-0 size-full object-cover object-center [mask-image:linear-gradient(to_bottom,rgba(0,0,0,1)0%,rgba(0,0,0,0)80%)]"
+              />
 
-                <div class="flex-1 overflow-hidden">
-                  <p class="text-sm text-white/50">Localização</p>
-                  <p class="font-extrabold truncate">{{ location.Name }}</p>
-                </div>
-
-                <button
-                  :class="[
-                    'ring-1 rounded-md p-1 group transition',
-                    index === selectedIndex
-                      ? 'ring-main'
-                      : 'ring-neutral-700 hover:ring-mainHover',
-                  ]"
-                  @click="selectLocation(index, 'map')"
-                >
-                  <div
-                    :class="[
-                      'size-full rounded font-black text-xs py-1 px-4 transition',
-                      index === selectedIndex
-                        ? 'bg-main text-mainText'
-                        : 'bg-neutral-700 group-hover:bg-main group-hover:text-mainText',
-                    ]"
-                  >
-                    SELECIONAR
-                  </div>
-                </button>
+              <div class="flex-1 overflow-hidden">
+                <p class="text-sm text-white/50">Localização</p>
+                <p class="font-extrabold truncate">{{ location.Name }}</p>
               </div>
+
+              <button
+                :class="[
+                  'ring-1 rounded-lg font-black text-xs py-2 px-5 transition',
+                  index === selectedIndex
+                    ? 'ring-main bg-main text-mainText'
+                    : 'ring-neutral-700 hover:ring-mainHover bg-neutral-700 hover:bg-main hover:text-mainText',
+                ]"
+                @click="selectLocation(index, 'map')"
+              >
+                SELECIONAR
+              </button>
             </div>
           </div>
 
           <div class="space-y-2">
             <button
               :class="[
-                'w-full ring-1 rounded-md p-1 group transition',
+                'w-full ring-1 rounded-lg font-black py-2 px-5 transition',
                 selectedLocation
-                  ? 'ring-main hover:ring-mainHover'
-                  : 'ring-neutral-700',
+                  ? 'ring-main hover:ring-mainHover bg-main text-mainText hover:bg-mainHover'
+                  : 'ring-neutral-700 bg-neutral-700',
               ]"
               :disabled="!selectedLocation"
               @click="play(false)"
             >
-              <div
-                :class="[
-                  'size-full rounded font-black py-1 px-4 transition',
-                  selectedLocation
-                    ? 'bg-main text-mainText group-hover:bg-mainHover'
-                    : 'bg-neutral-700',
-                ]"
-              >
-                JOGAR
-              </div>
+              JOGAR
             </button>
 
             <button
-              class="w-full ring-1 rounded-md p-1 group transition ring-main hover:ring-mainHover"
+              class="w-full ring-1 rounded-lg font-black py-2 px-5 transition ring-main hover:ring-mainHover bg-main text-mainText hover:bg-mainHover"
               @click="play(true)"
             >
-              <div
-                class="size-full rounded font-black py-1 px-4 transition bg-main text-mainText group-hover:bg-mainHover"
-              >
                 ÚLTIMA LOCALIZAÇÃO
-              </div>
             </button>
           </div>
         </div>
 
-        <div class="flex items-center gap-4 w-[35rem]">
+        <!-- <div class="flex items-center gap-4 w-[35rem]">
           <IconInfo class="size-8 min-w-8 text-main" />
           <p>
             Selecione o local onde seu personagem irá aparecer ao entrar na cidade.
             Sua escolha define o início da sua experiência.
           </p>
-        </div>
+        </div> -->
       </div>
     </Transition>
 

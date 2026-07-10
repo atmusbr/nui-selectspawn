@@ -5,7 +5,7 @@ export default {
     extend: {
       fontFamily: {
         sans: [
-          "Montserrat",
+          "Manrope",
           "ui-sans-serif",
           "system-ui",
           "sans-serif",
